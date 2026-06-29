@@ -1,0 +1,19 @@
+{
+    "name": "campuslens/backend",
+    "description": "CampusLens UNIKA Backend API",
+    "type": "project",
+    "require": {
+        "php": ">=8.1",
+        "vlucas/phpdotenv": "^5.6",
+        "phpmailer/phpmailer": "^6.9"
+    },
+    "autoload": {
+        "psr-4": {
+            "Config\\": "config/",
+            "Controllers\\": "controllers/",
+            "Models\\": "models/",
+            "Middlewares\\": "middlewares/",
+            "Helpers\\": "helpers/"
+        }
+    }
+}

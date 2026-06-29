@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CampusLens — Sistem Monitoring Akademik Mahasiswa</title>
+    <meta name="description"
+        content="CampusLens — Sistem Informasi Monitoring Akademik Mahasiswa untuk transparansi informasi kepada orang tua.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+
+        <!-- ============================================ -->
+        <!-- FLOATING BACKGROUND MICRO-ELEMENTS (z:1)     -->
+        <!-- ============================================ -->
+        <div class="bg-elements" aria-hidden="true">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+            <div class="orb orb-4"></div>
+            <div class="geo geo-1"></div>
+            <div class="geo geo-2"></div>
+            <div class="geo geo-3"></div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- DESKTOP SIDEBAR (shown >=768px in dashboard) -->
+        <!-- ============================================ -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <img src="campuslens_logo.png" alt="Logo" class="sidebar-logo-img">
+                <span class="sidebar-brand-text">CAMPUSLENS</span>
+            </div>
+            <div class="sidebar-profile">
+                <div class="sidebar-avatar"><span class="avatar-initials">YS</span></div>
+                <div class="sidebar-profile-info">
+                    <p class="sidebar-name">Yohana Siringo Ringo</p>
+                    <p class="sidebar-role">Orang Tua</p>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="sidebar-link sidebar-link--active" data-sidebar="view-dashboard">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" />
+                        <rect x="14" y="3" width="7" height="7" />
+                        <rect x="3" y="14" width="7" height="7" />
+                        <rect x="14" y="14" width="7" height="7" />
+                    </svg>
+                    <span>Dashboard</span>
+                </button>
+                <button class="sidebar-link" data-sidebar="view-notifikasi">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                    </svg>
+                    <span>Notifikasi</span>
+                </button>
+                <button class="sidebar-link" data-sidebar="view-profil">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    <span>Profil</span>
+                </button>
+                <button class="sidebar-link" data-sidebar="view-absensi">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                        <rect x="8" y="2" width="8" height="4" rx="1" />
+                    </svg>
+                    <span>Absensi</span>
+                </button>
+                <button class="sidebar-link" data-sidebar="view-khs">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 20V10" />
+                        <path d="M12 20V4" />
+                        <path d="M6 20v-6" />
+                    </svg>
+                    <span>KHS</span>
+                </button>
+                <button class="sidebar-link" data-sidebar="view-krs">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <path d="M14 2v6h6" />
+                    </svg>
+                    <span>KRS</span>
+                </button>
+                <button class="sidebar-link" data-sidebar="view-ukt">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="1" y="4" width="22" height="16" rx="2" />
+                        <line x1="1" y1="10" x2="23" y2="10" />
+                    </svg>
+                    <span>UKT</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="sidebar-link sidebar-link--logout" data-sidebar="view-login">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                        <polyline points="16 17 21 12 16 7" />
+                        <line x1="21" y1="12" x2="9" y2="12" />
+                    </svg>
+                    <span>Keluar</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- ============================================ -->
+        <!-- MAIN CONTENT WRAPPER                         -->
+        <!-- ============================================ -->
+        <div class="main-content" id="main-content">
+
+            <!-- ============================================ -->
+            <!-- VIEW 1: SPLASH SCREEN                        -->
+            <!-- ============================================ -->
+            <section id="view-splash" class="view active">
+                <div class="splash-content">
+                    <div class="splash-logo-ring">
+                        <img src="campuslens_logo.png" alt="CampusLens Logo" class="splash-logo-img" id="splash-logo">
+                    </div>
+                    <div class="splash-brand">
+                        <div class="splash-line-group">
+                            <span class="deco-line"></span>
+                            <h1 class="splash-title" id="splash-title">CAMPUSLENS</h1>
+                            <span class="deco-line"></span>
+                        </div>
+                        <p class="splash-subtitle" id="splash-subtitle">TRANSPARANSI</p>
+                        <p class="splash-desc" id="splash-desc">Data Mahasiswa</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- VIEW 2: HALAMAN AWAL (LANDING)               -->
+            <!-- ============================================ -->
+            <section id="view-landing" class="view">
+                <div class="view-card">
+                    <div class="landing-logo-wrap">
+                        <img src="campuslens_logo.png" alt="CampusLens Logo" class="landing-logo" id="landing-logo">
+                    </div>
+                    <div class="landing-brand">
+                        <div class="splash-line-group">
+                            <span class="deco-line"></span>
+                            <h2 class="landing-title" id="landing-title">CAMPUSLENS</h2>
+                            <span class="deco-line"></span>
+                        </div>
+                        <p class="landing-subtitle">TRANSPARANSI</p>
+                        <p class="landing-desc">Data Mahasiswa</p>
+                    </div>
+                    <div class="landing-illustration">
+                        <img src="couple_illustration.png" alt="Ilustrasi orang tua dan mahasiswa"
+                            class="landing-illust-img" id="landing-illustration">
+                    </div>
+                    <div class="landing-cta">
+                        <button class="btn-primary btn-block" id="btn-mulai" data-navigate="view-login">Mulai
+                            sekarang</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- VIEW 3: MEMILIH FORM (ROLE SELECTION)        -->
+            <!-- ============================================ -->
+            <section id="view-menu" class="view">
+                <div class="view-card">
+                    <div class="menu-header">
+                        <div class="splash-line-group">
+                            <span class="deco-line"></span>
+                            <h2 class="menu-brand" id="menu-brand">CAMPUSLENS</h2>
+                            <span class="deco-line"></span>
+                        </div>
+                    </div>
+                    <div class="menu-logo-wrap">
+                        <img src="campuslens_logo.png" alt="CampusLens Logo" class="menu-logo" id="menu-logo">
+                    </div>
+                    <p class="menu-question" id="menu-question">INGIN MASUK SEBAGAI APA?</p>
+                    <div class="menu-buttons">
+                        <button class="btn-primary btn-block btn-role" id="btn-orangtua" data-navigate="view-login"
+                            data-role="orangtua">ORANG TUA</button>
+                        <button class="btn-primary btn-block btn-role" id="btn-dosen" data-navigate="view-login-dosen"
+                            data-role="dosen">DOSEN</button>
+                        <button class="btn-primary btn-block btn-role" id="btn-admin" data-navigate="view-login"
+                            data-role="admin">ADMIN</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- VIEW 4: LOGIN (PARENT / ADMIN)               -->
+            <!-- ============================================ -->
+            <section id="view-login" class="view">
+                <div class="view-card">
+                    <div class="view-topbar">
+                        <button class="btn-back" id="btn-back-login" data-navigate="view-menu" aria-label="Kembali">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 12H5M12 19l-7-7 7-7" />
+                            </svg>
+                        </button>
+                        <h2 class="topbar-title" id="login-title">Masuk</h2>
+                        <span class="topbar-spacer"></span>
+                    </div>
+                    <div class="login-illustration">
+                        <img src="lock_illustration.png" alt="Ikon keamanan" class="login-lock-img" id="lock-icon">
+                    </div>
+                    <form id="loginForm" class="form-body" autocomplete="off">
+                        <div class="input-group">
+                            <label for="login-username" class="input-label">Username / Email</label>
+                            <input type="text" class="input-field" id="login-username"
+                                placeholder="campuslens@gmail.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="login-password" class="input-label">Sandi</label>
+                            <div class="input-password-wrap">
+                                <input type="password" class="input-field" id="login-password"
+                                    placeholder="Masukkan sandi" required>
+                                <button type="button" class="btn-toggle-pw" id="toggle-pw-login"
+                                    aria-label="Tampilkan sandi">
+                                    <svg class="eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                        <circle cx="12" cy="12" r="3" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="forgot-row">
+                            <button type="button" class="link-accent" id="forgot-link" data-navigate="view-forgot">lupa
+                                sandi?</button>
+                        </div>
+                        <button type="submit" class="btn-primary btn-block" id="btn-masuk">Masuk</button>
+                        <p class="form-footer-text">
+                            Belum punya akun?
+                            <button type="button" class="link-accent link-bold" id="register-link"
+                                data-navigate="view-register">buat akun</button>
+                        </p>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- VIEW 5: LOGIN DOSEN (LECTURER)               -->
+            <!-- ============================================ -->
+            <section id="view-login-dosen" class="view">
+                <div class="view-card card-dosen">
+                    <div class="view-topbar">
+                        <button class="btn-back" id="btn-back-dosen" data-navigate="view-menu" aria-label="Kembali">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 12H5M12 19l-7-7 7-7" />
+                            </svg>
+                        </button>
+                        <h2 class="topbar-title" id="dosen-login-title">Masuk Dosen</h2>
+                        <span class="topbar-spacer"></span>
+                    </div>
+                    <div class="login-illustration">
+                        <img src="lock_illustration.png" alt="Ikon keamanan" class="login-lock-img"
+                            id="lock-icon-dosen">
+                    </div>
+                    <form id="dosenLoginForm" class="form-body" autocomplete="off">
+                        <div class="input-group">
+                            <label for="dosen-nidn" class="input-label">NIDN</label>
+                            <input type="text" class="input-field input-field--amber" id="dosen-nidn"
+                                placeholder="Masukkan NIDN" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="dosen-password" class="input-label">Sandi</label>
+                            <div class="input-password-wrap">
+                                <input type="password" class="input-field input-field--amber" id="dosen-password"
+                                    placeholder="Masukkan sandi" required>
+                                <button type="button" class="btn-toggle-pw" id="toggle-pw-dosen"
+                                    aria-label="Tampilkan sandi">
+                                    <svg class="eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                        <circle cx="12" cy="12" r="3" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="forgot-row">
+                            <button type="button" class="link-accent link-amber" id="forgot-link-dosen"
+                                data-navigate="view-forgot">lupa sandi?</button>
+                        </div>
+                        <button type="submit" class="btn-amber btn-block" id="btn-masuk-dosen">Masuk</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- VIEW 6: DAFTAR AKUN (2-STEP REGISTER)        -->
+            <!-- ============================================ -->
+            <section id="view-register" class="view">
+                <div class="view-card">
+                    <div class="view-topbar">
+                        <button class="btn-back" id="btn-back-register" data-navigate="view-login" aria-label="Kembali">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 12H5M12 19l-7-7 7-7" />
+                            </svg>
+                        </button>
+                        <h2 class="topbar-title" id="register-title">Daftar Akun</h2>
+                        <span class="topbar-spacer"></span>
+                    </div>
+
+                    <!-- Step Indicator -->
+                    <div class="step-indicator" id="step-indicator">
+                        <div class="step-dot step-dot--active" data-step="1">
+                            <span class="step-num">1</span>
+                        </div>
+                        <div class="step-connector">
+                            <div class="step-connector-fill" id="step-connector-fill"></div>
+                        </div>
+                        <div class="step-dot" data-step="2">
+                            <span class="step-num">2</span>
+                        </div>
+                    </div>
+
+                    <form id="registerForm" class="form-body" autocomplete="off">
+                        <!-- STEP 1: Data Diri Orang Tua -->
+                        <div class="reg-step reg-step--active" id="reg-step-1">
+                            <div class="reg-card">
+                                <h3 class="reg-step-title">Data Diri Orang Tua</h3>
+                                <div class="input-group">
+                                    <label for="reg-nik" class="input-label">NIK</label>
+                                    <input type="text" class="input-field" id="reg-nik" placeholder="16 digit NIK"
+                                        maxlength="16" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="reg-nama" class="input-label">Nama Lengkap</label>
+                                    <input type="text" class="input-field" id="reg-nama" placeholder="Nama sesuai KTP"
+                                        required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="reg-alamat" class="input-label">Alamat Tinggal</label>
+                                    <textarea class="input-field input-textarea" id="reg-alamat"
+                                        placeholder="Alamat lengkap" rows="2" required></textarea>
+                                </div>
+                                <div class="input-group">
+                                    <label for="reg-pekerjaan" class="input-label">Pekerjaan</label>
+                                    <input type="text" class="input-field" id="reg-pekerjaan"
+                                        placeholder="Pekerjaan saat ini" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="reg-hp" class="input-label">No. HP / WhatsApp</label>
+                                    <input type="tel" class="input-field" id="reg-hp" placeholder="08xxxxxxxxxx"
+                                        required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="reg-email" class="input-label">Email Aktif</label>
+                                    <input type="email" class="input-field" id="reg-email" placeholder="nama@email.com"
+                                        required>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-primary btn-block btn-next-step" id="btn-reg-next">
+                                Selanjutnya
+                            </button>
+                        </div>
+
+                        <!-- STEP 2: Data Anak + Akun -->
+                        <div class="reg-step" id="reg-step-2">
+                            <div class="reg-card">
+                                <h3 class="reg-step-title">Verifikasi Akademik</h3>
+                                <div class="input-group">
+                                    <label for="reg-nama-anak" class="input-label">Nama Lengkap Anak</label>
+                                    <input type="text" class="input-field" id="reg-nama-anak"
+                                        placeholder="Sesuai KTP/KTM" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="reg-nik-anak" class="input-label">NIK Anak</label>
+                                    <input type="text" class="input-field" id="reg-nik-anak" placeholder="16 digit NIK"
+                                        maxlength="16" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="reg-status" class="input-label">Status</label>
+                                    <select class="input-field input-select" id="reg-status" required>
+                                        <option value="" disabled selected>Pilih status</option>
+                                        <option value="ayah">Ayah</option>
+                                        <option value="ibu">Ibu</option>
+                                        <option value="wali">Wali</option>
+                                    </select>
+                                </div>
+                                <div class="verification-chip" id="verification-chip">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38FF91"
+                                        stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 6L9 17l-5-5" />
+                                    </svg>
+                                    <span>Mahasiswa Terdaftar</span>
+                                </div>
+                            </div>
+                            <div class="reg-card" style="margin-top: 16px;">
+                                <h3 class="reg-step-title">Buat Akun</h3>
+                                <div class="input-group">
+                                    <label for="reg-username" class="input-label">Username</label>
+                                    <input type="text" class="input-field" id="reg-username" placeholder="Buat username"
+                                        required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="reg-password" class="input-label">Password</label>
+                                    <div class="input-password-wrap">
+                                        <input type="password" class="input-field" id="reg-password"
+                                            placeholder="Buat password" required>
+                                        <button type="button" class="btn-toggle-pw" id="toggle-pw-register"
+                                            aria-label="Tampilkan sandi">
+                                            <svg class="eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                stroke-linejoin="round">
+                                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                                <circle cx="12" cy="12" r="3" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="reg-step2-actions">
+                                <button type="button" class="btn-secondary btn-half" id="btn-reg-prev">Kembali</button>
+                                <button type="submit" class="btn-primary btn-half" id="btn-reg-submit">Daftar</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- VIEW 7: LUPA SANDI (FORGOT PASSWORD)         -->
+            <!-- ============================================ -->
+            <section id="view-forgot" class="view">
+                <div class="view-card">
+                    <div class="view-topbar">
+                        <button class="btn-back" id="btn-back-forgot" data-navigate="view-login" aria-label="Kembali">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 12H5M12 19l-7-7 7-7" />
+                            </svg>
+                        </button>
+                        <h2 class="topbar-title" id="forgot-title">Lupa Sandi</h2>
+                        <span class="topbar-spacer"></span>
+                    </div>
+                    <div class="forgot-icon-wrap">
+                        <div class="forgot-icon-circle">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#671717"
+                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                <circle cx="12" cy="16" r="1" />
+                            </svg>
+                        </div>
+                    </div>
+                    <p class="forgot-description">Masukkan username dan email yang terdaftar untuk mereset sandi Anda.
+                    </p>
+                    <form id="forgotForm" class="form-body" autocomplete="off">
+                        <div class="input-group">
+                            <label for="forgot-username" class="input-label">Username</label>
+                            <input type="text" class="input-field" id="forgot-username" placeholder="Username terdaftar"
+                                required>
+                        </div>
+                        <div class="input-group">
+                            <label for="forgot-email" class="input-label">Email</label>
+                            <input type="email" class="input-field" id="forgot-email" placeholder="Email terdaftar"
+                                required>
+                        </div>
+                        <button type="submit" class="btn-primary btn-block" id="btn-forgot-submit">Lanjutkan</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- VIEW 8: VERIFIKASI OTP                       -->
+            <!-- ============================================ -->
+            <section id="view-otp" class="view">
+                <div class="view-card">
+                    <div class="view-topbar">
+                        <button class="btn-back" id="btn-back-otp" data-navigate="view-forgot" aria-label="Kembali">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 12H5M12 19l-7-7 7-7" />
+                            </svg>
+                        </button>
+                        <h2 class="topbar-title" id="otp-title">Verifikasi OTP</h2>
+                        <span class="topbar-spacer"></span>
+                    </div>
+                    <div class="otp-illustration">
+                        <img src="family_illustration.png" alt="Ilustrasi keluarga" class="otp-illust-img"
+                            id="otp-illustration">
+                    </div>
+                    <div class="otp-info">
+                        <p class="otp-info-text">Kode verifikasi telah dikirim ke email</p>
+                        <p class="otp-email-masked" id="otp-email-masked">*******@gmail.com</p>
+                    </div>
+                    <div class="otp-inputs" id="otp-inputs">
+                        <input type="text" class="otp-box" id="otp-1" maxlength="1" inputmode="numeric"
+                            autocomplete="one-time-code" required>
+                        <input type="text" class="otp-box" id="otp-2" maxlength="1" inputmode="numeric" required>
+                        <input type="text" class="otp-box" id="otp-3" maxlength="1" inputmode="numeric" required>
+                        <input type="text" class="otp-box" id="otp-4" maxlength="1" inputmode="numeric" required>
+                        <input type="text" class="otp-box" id="otp-5" maxlength="1" inputmode="numeric" required>
+                        <input type="text" class="otp-box" id="otp-6" maxlength="1" inputmode="numeric" required>
+                    </div>
+                    <p class="otp-timer" id="otp-timer">Kirim ulang kode dalam <span class="timer-count"
+                            id="timer-count">00:44</span></p>
+                    <div class="otp-actions">
+                        <button class="btn-primary btn-block" id="btn-verify-otp">Verifikasi</button>
+                        <button class="btn-ghost btn-block" id="btn-change-email" data-navigate="view-forgot">Ganti
+                            email</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- VIEW 9: DASHBOARD ORANG TUA                 -->
+            <!-- ============================================ -->
+            <section id="view-dashboard" class="view">
+                <div class="view-card view-card--flush">
+                    <div class="dash-header">
+                        <div class="dash-header-text">
+                            <p class="dash-greeting">Hallo, <strong>Pengguna</strong></p>
+                            <p class="dash-sub">(Orang tua dari Mahasiswa)</p>
+                        </div>
+                        <div class="dash-header-actions">
+                            <button class="icon-btn" id="btn-notif" data-navigate="view-notifikasi"
+                                aria-label="Notifikasi">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                                </svg>
+                                <span class="notif-badge">3</span>
+                            </button>
+                            <button class="icon-btn" id="btn-dash-close" data-navigate="view-login" aria-label="Keluar">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                    <polyline points="16 17 21 12 16 7" />
+                                    <line x1="21" y1="12" x2="9" y2="12" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="dash-profile-banner" id="btn-profil-banner" data-navigate="view-profil">
+                        <div class="dash-avatar"><span class="avatar-initials">YS</span></div>
+                        <div class="dash-profile-info">
+                            <h3 class="dash-student-name">Yohana Siringo Ringo</h3>
+                            <p class="dash-student-detail">Sistem Informasi A</p>
+                            <div class="dash-profile-meta">
+                                <span class="meta-chip">Semester 4</span>
+                                <span class="meta-chip">NPM: 240810076</span>
+                            </div>
+                        </div>
+                        <svg class="dash-profile-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 18l6-6-6-6" />
+                        </svg>
+                    </div>
+
+                    <div class="dash-kpi-grid">
+                        <div class="kpi-card">
+                            <p class="kpi-label">IPK</p>
+                            <p class="kpi-value">3.88</p>
+                        </div>
+                        <div class="kpi-card">
+                            <p class="kpi-label">Status</p>
+                            <p class="kpi-value kpi-sm">Aktif</p>
+                        </div>
+                        <div class="kpi-card">
+                            <p class="kpi-label">Jumlah SKS</p>
+                            <p class="kpi-value">24</p>
+                        </div>
+                    </div>
+
+                    <div class="dash-menu-section">
+                        <p class="dash-menu-title">Cek Informasi Mahasiswa disini</p>
+                        <nav class="dash-menu-list">
+                            <button class="dash-menu-item"
+                                data-navigate="view-absensi"><span>📋</span><span>Absensi</span><svg width="18"
+                                    height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <path d="M9 18l6-6-6-6" />
+                                </svg></button>
+                            <button class="dash-menu-item" data-navigate="view-ukt"><span>💳</span><span>UKT</span><svg
+                                    width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <path d="M9 18l6-6-6-6" />
+                                </svg></button>
+                            <button class="dash-menu-item" data-navigate="view-khs"><span>📊</span><span>KHS</span><svg
+                                    width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <path d="M9 18l6-6-6-6" />
+                                </svg></button>
+                            <button class="dash-menu-item" data-navigate="view-krs"><span>📝</span><span>KRS</span><svg
+                                    width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <path d="M9 18l6-6-6-6" />
+                                </svg></button>
+                            <button class="dash-menu-item" data-navigate="view-chat"><span>💬</span><span>Chat
+                                    DPA</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5">
+                                    <path d="M9 18l6-6-6-6" />
+                                </svg></button>
+                        </nav>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- VIEW 10: NOTIFIKASI                          -->
+            <!-- ============================================ -->
+            <section id="view-notifikasi" class="view">
+                <div class="view-card">
+                    <div class="view-topbar">
+                        <button class="back-btn-container">←</button>
+                        <h2 class="topbar-title">Notifikasi</h2>
+                        <span class="topbar-spacer"></span>
+                    </div>
+                    <div class="notif-list">
+                        <button class="notif-card" data-navigate="view-absensi">
+                            <div class="notif-icon-wrap notif-icon--red"><svg width="20" height="20" viewBox="0 0 24 24"
+                                    fill="none" stroke="#fff" stroke-width="2">
+                                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                                </svg></div>
+                            <div class="notif-body">
+                                <p class="notif-title">Absensi</p>
+                                <p class="notif-desc">Mahasiswa tidak hadir</p>
+                            </div>
+                            <span class="notif-time">2 jam lalu</span>
+                        </button>
+                        <button class="notif-card" data-navigate="view-ukt">
+                            <div class="notif-icon-wrap notif-icon--amber"><svg width="20" height="20"
+                                    viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                                </svg></div>
+                            <div class="notif-body">
+                                <p class="notif-title">UKT</p>
+                                <p class="notif-desc">Pembayaran cicilan ke 3</p>
+                            </div>
+                            <span class="notif-time">5 jam lalu</span>
+                        </button>
+                        <button class="notif-card" data-navigate="view-khs">
+                            <div class="notif-icon-wrap notif-icon--green"><svg width="20" height="20"
+                                    viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                                </svg></div>
+                            <div class="notif-body">
+                                <p class="notif-title">KRS</p>
+                                <p class="notif-desc">Lihat KHS semester ganjil</p>
+                            </div>
+                            <span class="notif-time">1 hari lalu</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- VIEW 11: PROFIL MAHASISWA & GRAFIK           -->
+            <!-- ============================================ -->
+            <section id="view-profil" class="view">
+                <div class="view-card">
+                    <div class="view-topbar">
+                        <button class="back-btn-container">←</button>
+                        <h2 class="topbar-title">Profil Mahasiswa</h2>
+                        <span class="topbar-spacer"></span>
+                    </div>
+                    <div class="profil-avatar-section">
+                        <div class="profil-avatar"><span class="avatar-initials avatar-lg" id="profil-avatar-init">-</span></div>
+                        <h3 class="profil-name">Memuat...</h3>
+                        <p class="profil-major">-</p>
+                    </div>
+                    <div class="profil-bio">
+                        <div class="bio-row"><span class="bio-label">NPM</span><span class="bio-value" id="profil-npm">-</span>
+                        </div>
+                        <div class="bio-row"><span class="bio-label">Fakultas</span><span
+                                class="bio-value" id="profil-fakultas">-</span></div>
+                        <div class="bio-row"><span class="bio-label">Status</span><span
+                                class="bio-value" id="profil-status">-</span></div>
+                        <div class="bio-row"><span class="bio-label">Tahun Angkatan</span><span
+                                class="bio-value" id="profil-angkatan">-</span></div>
+                        <div class="bio-row"><span class="bio-label">Nama DPA</span><span class="bio-value" id="profil-dpa">-</span></div>
+                    </div>
+                    <div class="chart-section">
+                        <h3 class="chart-title">Grafik KHS Mahasiswa</h3>
+                        <div class="chart-container">
+                            <div class="chart-y-axis">
+                                <span>4.0</span><span>3.5</span><span>3.0</span><span>2.5</span><span>2.0</span>
+                            </div>
+                            <div class="chart-bars">
+                                <div class="chart-col">
+                                    <div class="chart-bar-ipk" style="height:82%"><span class="bar-tooltip">3.65</span>
+                                    </div>
+                                    <div class="chart-bar-sks" style="height:50%"></div><span
+                                        class="chart-label">S1</span>
+                                </div>
+                                <div class="chart-col">
+                                    <div class="chart-bar-ipk" style="height:75%"><span class="bar-tooltip">3.50</span>
+                                    </div>
+                                    <div class="chart-bar-sks" style="height:67%"></div><span
+                                        class="chart-label">S2</span>
+                                </div>
+                                <div class="chart-col">
+                                    <div class="chart-bar-ipk" style="height:90%"><span class="bar-tooltip">3.80</span>
+                                    </div>
+                                    <div class="chart-bar-sks" style="height:83%"></div><span
+                                        class="chart-label">S3</span>
+                                </div>
+                                <div class="chart-col">
+                                    <div class="chart-bar-ipk" style="height:95%"><span class="bar-tooltip">3.88</span>
+                                    </div>
+                                    <div class="chart-bar-sks" style="height:100%"></div><span
+                                        class="chart-label">S4</span>
+                                </div>
+                                <div class="chart-col">
+                                    <div class="chart-bar-ipk" style="height:70%"><span class="bar-tooltip">3.40</span>
+                                    </div>
+                                    <div class="chart-bar-sks" style="height:58%"></div><span
+                                        class="chart-label">S5</span>
+                                </div>
+                            </div>
+                            <div class="chart-y-axis chart-y-right">
+                                <span>24</span><span>21</span><span>18</span><span>15</span><span>12</span>
+                            </div>
+                        </div>
+                        <div class="chart-legend">
+                            <span class="legend-item"><span class="legend-dot legend-dot--ipk"></span>IPK</span>
+                            <span class="legend-item"><span class="legend-dot legend-dot--sks"></span>SKS</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- VIEW 12: ABSENSI                             -->
+            <!-- ============================================ -->
+            <section id="view-absensi" class="view">
+                <div class="view-card">
+                    <div class="view-topbar">
+                        <button class="back-btn-container">←</button>
+                        <h2 class="topbar-title">Absensi</h2>
+                        <span class="topbar-spacer"></span>
+                    </div>
+                    <div class="data-student-card" id="absensi-student-card">
+                        <p class="data-student-name" id="absensi-student-name">Memuat...</p>
+                        <div class="data-student-meta" id="absensi-student-meta"><span>NPM: -</span><span>Semester -</span><span>TA
+                                -</span></div>
+                    </div>
+                    <div id="absensi-summary-container" class="absensi-container active">
+                        <div class="data-table-wrap">
+                            <table class="data-table table-glass">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Kode</th>
+                                        <th>Mata Kuliah</th>
+                                        <th>Hadir</th>
+                                        <th>Sakit</th>
+                                        <th>Izin</th>
+                                        <th>Alpa</th>
+                                        <th>Persentase</th>
+                                        <th>Rincian</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="absensi-summary-tbody">
+                                    <!-- Dynamic Rows Here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="absensi-detail-container" class="absensi-container" style="display: none;">
+                        <div class="data-student-card"
+                            style="background: var(--clr-amber); margin-bottom: 16px; margin-top: 16px;">
+                            <p class="data-student-name" id="absensi-detail-title">MATA KULIAH</p>
+                            <div class="data-student-meta"><span id="absensi-detail-kode">KODE</span></div>
+                        </div>
+                        <div class="data-table-wrap">
+                            <table class="data-table table-glass">
+                                <thead>
+                                    <tr>
+                                        <th>Pertemuan</th>
+                                        <th>Tanggal</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="absensi-detail-tbody">
+                                    <!-- Dynamic Rows Here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- VIEW 13: KHS                                 -->
+            <!-- ============================================ -->
+            <section id="view-khs" class="view">
+                <div class="view-card">
+                    <div class="view-topbar">
+                        <button class="back-btn-container">←</button>
+                        <h2 class="topbar-title">KHS</h2>
+                        <span class="topbar-spacer"></span>
+                    </div>
+                    <div class="data-student-card" id="khs-student-card">
+                        <p class="data-student-name" id="khs-student-name">Memuat...</p>
+                        <div class="data-student-meta" id="khs-student-meta"><span>NPM: -</span><span>Semester -</span></div>
+                    </div>
+                    <div id="khs-content-body">
+                        <p style="text-align:center; color:#888; padding:40px;">Silakan login untuk melihat data KHS.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- VIEW 14: KRS                                 -->
+            <!-- ============================================ -->
+            <section id="view-krs" class="view">
+                <div class="view-card">
+                    <div class="view-topbar">
+                        <button class="back-btn-container">←</button>
+                        <h2 class="topbar-title">KRS</h2>
+                        <span class="topbar-spacer"></span>
+                    </div>
+                    <div class="data-student-card" id="krs-student-card">
+                        <p class="data-student-name" id="krs-student-name">Memuat...</p>
+                        <div class="data-student-meta" id="krs-student-meta"><span>NPM: -</span><span>Semester -</span>
+                        </div>
+                    </div>
+                    <div id="krs-content-body">
+                        <p style="text-align:center; color:#888; padding:40px;">Silakan login untuk melihat data KRS.</p>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ============================================ -->
+            <!-- VIEW 15: UKT                                 -->
+            <!-- ============================================ -->
+            <section id="view-ukt" class="view">
+                <div class="view-card">
+                    <div class="view-topbar">
+                        <button class="back-btn-container">←</button>
+                        <h2 class="topbar-title">DAFTAR UANG KULIAH</h2>
+                        <span class="topbar-spacer"></span>
+                    </div>
+
+                    <div class="data-student-card" id="ukt-student-card">
+                        <p class="data-student-name" id="ukt-student-name">Memuat...</p>
+                        <div class="data-student-meta" id="ukt-student-meta"><span>NPM: -</span><span>Semester -</span></div>
+                    </div>
+
+                    <!-- Banner Alert Component -->
+                    <div class="ukt-banner-alert" id="ukt-banner">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                        <span><strong>Info!</strong> Proses Validasi Status Pembayaran anda 1 x 24 Jam oleh
+                            Admin!</span>
+                        <button class="btn-close-alert" id="btn-close-ukt-banner" aria-label="Tutup alert">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="data-table-wrap ukt-table-wrap">
+                        <table class="data-table table-glass ukt-table">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Jenis Pembayaran</th>
+                                    <th>Tahun Ajaran</th>
+                                    <th>Batas Pembayaran</th>
+                                    <th>Diskon</th>
+                                    <th>Tagihan</th>
+                                    <th>Total Pembayaran</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ukt-tbody">
+                                <!-- Dynamic Rows Here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            <!-- ============================================ -->
+            <!-- VIEW 16: CHAT DPA                            -->
+            <!-- ============================================ -->
+            <section id="view-chat" class="view">
+                <div class="view-card">
+                    <div class="view-topbar">
+                        <button class="btn-back" data-navigate="view-dashboard" data-back-role-aware aria-label="Kembali"><svg width="24"
+                                height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 12H5M12 19l-7-7 7-7" />
+                            </svg></button>
+                        <h2 class="topbar-title">Chat DPA</h2>
+                        <span class="topbar-spacer"></span>
+                    </div>
+                    <div class="chat-container-box">
+                        <div class="chat-header-dpa">
+                            <div class="chat-dpa-avatar"><span class="avatar-initials">DS</span></div>
+                            <div class="chat-dpa-info">
+                                <p class="chat-dpa-name">Dr. Sihombing, M.Kom</p>
+                                <p class="chat-dpa-status">Online</p>
+                            </div>
+                        </div>
+                        <div class="chat-messages-area">
+                            <div class="chat-msg chat-msg--incoming">
+                                <p class="chat-msg-text">Selamat pagi Bapak/Ibu. Ada yang bisa saya bantu terkait
+                                    akademik Yohana?</p>
+                                <span class="chat-msg-time">09:15</span>
+                            </div>
+                            <div class="chat-msg chat-msg--outgoing">
+                                <p class="chat-msg-text">Selamat pagi Pak. Saya ingin menanyakan tentang perkembangan
+                                    KRS Yohana semester 5 ini.</p>
+                                <span class="chat-msg-time">09:20</span>
+                            </div>
+                        </div>
+                        <div class="chat-input-row">
+                            <input type="text" class="chat-input-field" placeholder="Tulis pesan Anda...">
+                            <button class="chat-send-btn" aria-label="Kirim">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <line x1="22" y1="2" x2="11" y2="13" />
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- VIEW 16B: PROFIL DOSEN (LECTURER PROFILE)   -->
+            <!-- ============================================ -->
+            <section id="view-profil-dosen" class="view">
+                <div class="view-card">
+                    <div class="view-topbar">
+                        <button class="btn-back" data-navigate="view-dashboard-dosen" aria-label="Kembali"><svg width="24"
+                                height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 12H5M12 19l-7-7 7-7" />
+                            </svg></button>
+                        <h2 class="topbar-title">Profil Dosen</h2>
+                        <span class="topbar-spacer"></span>
+                    </div>
+                    <div class="profil-avatar-section">
+                        <div class="profil-avatar"><span class="avatar-initials avatar-lg">AH</span></div>
+                        <h3 class="profil-name">Andy Paul Harianja</h3>
+                        <p class="profil-major">Dosen Pembimbing Akademik — UNIKA</p>
+                    </div>
+                    <div class="profil-bio">
+                        <div class="bio-row"><span class="bio-label">NIDN</span><span class="bio-value">123456789</span>
+                        </div>
+                        <div class="bio-row"><span class="bio-label">Jabatan</span><span
+                                class="bio-value">Dosen / DPA</span></div>
+                        <div class="bio-row"><span class="bio-label">Fakultas</span><span
+                                class="bio-value">Teknik & Ilmu Komputer</span></div>
+                        <div class="bio-row"><span class="bio-label">Prodi</span><span
+                                class="bio-value">Sistem Informasi</span></div>
+                        <div class="bio-row"><span class="bio-label">No. HP</span><span
+                                class="bio-value">081234567890</span></div>
+                        <div class="bio-row"><span class="bio-label">Email</span><span
+                                class="bio-value">andy.harianja@unika.ac.id</span></div>
+                        <div class="bio-row"><span class="bio-label">Mahasiswa Bimbingan</span><span
+                                class="bio-value">15 Mahasiswa</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- VIEW 17: DASHBOARD DOSEN (LECTURER PORTAL)  -->
+            <!-- ============================================ -->
+            <section id="view-dashboard-dosen" class="view">
+                <div class="view-card view-card--flush">
+                    <!-- Dosen Profile Header -->
+                    <div class="dosen-profile-header">
+                        <div class="dosen-avatar-wrap">
+                            <div class="dosen-avatar"><span class="avatar-initials">AH</span></div>
+                            <div class="dosen-online-dot"></div>
+                        </div>
+                        <div class="dosen-header-info">
+                            <h3 class="dosen-name" id="dosen-name">Andy paul Harianja</h3>
+                            <p class="dosen-nidn">NIDN: 123456789</p>
+                            <p class="dosen-affiliate">Dosen UNIKA</p>
+                        </div>
+                        <button class="icon-btn" id="btn-dosen-logout" data-navigate="view-menu" aria-label="Keluar">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                <polyline points="16 17 21 12 16 7" />
+                                <line x1="21" y1="12" x2="9" y2="12" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Total Metric -->
+                    <div class="dosen-metric-banner">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                        <span>Total Mahasiswa Bimbingan: <strong>15</strong></span>
+                    </div>
+
+                    <!-- Search Bar -->
+                    <div class="dosen-search-wrap">
+                        <svg class="dosen-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                        <input type="text" class="dosen-search-input" id="dosen-search"
+                            placeholder="Cari Mahasiswa Bimbingan">
+                    </div>
+
+                    <!-- Student Roster List -->
+                    <div class="dosen-roster-list" id="dosen-roster-list">
+                        <button class="roster-row" data-student="sunny">
+                            <div class="roster-avatar" style="background:#E8625C"><span>SS</span></div>
+                            <div class="roster-info">
+                                <p class="roster-name">Sunny Sianipar</p>
+                                <p class="roster-detail">Sistem Informasi — Semester 4</p>
+                            </div>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M9 18l6-6-6-6" />
+                            </svg>
+                        </button>
+                        <button class="roster-row" data-student="sirma">
+                            <div class="roster-avatar" style="background:#7C5CBF"><span>SP</span></div>
+                            <div class="roster-info">
+                                <p class="roster-name">Sirma Purba</p>
+                                <p class="roster-detail">Sistem Informasi — Semester 6</p>
+                            </div>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M9 18l6-6-6-6" />
+                            </svg>
+                        </button>
+                        <button class="roster-row" data-student="intan">
+                            <div class="roster-avatar" style="background:#3B82F6"><span>IS</span></div>
+                            <div class="roster-info">
+                                <p class="roster-name">Intan Silalahi</p>
+                                <p class="roster-detail">Teknik Informatika — Semester 4</p>
+                            </div>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M9 18l6-6-6-6" />
+                            </svg>
+                        </button>
+                        <button class="roster-row" data-student="frendy">
+                            <div class="roster-avatar" style="background:#10B981"><span>FS</span></div>
+                            <div class="roster-info">
+                                <p class="roster-name">Frendy Sinaga</p>
+                                <p class="roster-detail">Sistem Informasi — Semester 2</p>
+                            </div>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M9 18l6-6-6-6" />
+                            </svg>
+                        </button>
+                        <button class="roster-row" data-student="yohana">
+                            <div class="roster-avatar" style="background:#F59E0B"><span>YS</span></div>
+                            <div class="roster-info">
+                                <p class="roster-name">Yohana Siringo Ringo</p>
+                                <p class="roster-detail">Sistem Informasi — Semester 4</p>
+                            </div>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M9 18l6-6-6-6" />
+                            </svg>
+                        </button>
+                        <button class="roster-row" data-student="daniel">
+                            <div class="roster-avatar" style="background:#EC4899"><span>DT</span></div>
+                            <div class="roster-info">
+                                <p class="roster-name">Daniel Tampubolon</p>
+                                <p class="roster-detail">Teknik Informatika — Semester 6</p>
+                            </div>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M9 18l6-6-6-6" />
+                            </svg>
+                        </button>
+                        <button class="roster-row" data-student="ruth">
+                            <div class="roster-avatar" style="background:#8B5CF6"><span>RN</span></div>
+                            <div class="roster-info">
+                                <p class="roster-name">Ruth Nainggolan</p>
+                                <p class="roster-detail">Sistem Informasi — Semester 8</p>
+                            </div>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M9 18l6-6-6-6" />
+                            </svg>
+                        </button>
+                        <button class="roster-row" data-student="samuel">
+                            <div class="roster-avatar" style="background:#06B6D4"><span>SH</span></div>
+                            <div class="roster-info">
+                                <p class="roster-name">Samuel Hutabarat</p>
+                                <p class="roster-detail">Teknik Informatika — Semester 4</p>
+                            </div>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M9 18l6-6-6-6" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- VIEW 18: DATA MAHASISWA (LECTURER VIEW)      -->
+            <!-- ============================================ -->
+            <section id="view-data-mahasiswa" class="view">
+                <div class="view-card">
+                    <div class="view-topbar">
+                        <button class="back-btn-container">←</button>
+                        <h2 class="topbar-title">Data Mahasiswa</h2>
+                        <span class="topbar-spacer"></span>
+                    </div>
+
+                    <!-- Student Profile Card -->
+                    <div class="mhs-profile-card" id="mhs-profile-card">
+                        <div class="mhs-profile-avatar"><span class="avatar-initials avatar-lg"
+                                id="mhs-avatar-init">YS</span></div>
+                        <h3 class="mhs-profile-name" id="mhs-profile-name">Yohana Siringo Ringo</h3>
+                        <p class="mhs-profile-sub" id="mhs-profile-sub">Sistem Informasi — Semester 4</p>
+                    </div>
+
+                    <!-- KPI Summary -->
+                    <div class="dash-kpi-grid" style="margin-bottom:20px;">
+                        <div class="kpi-card kpi-card--amber">
+                            <p class="kpi-label">IPK</p>
+                            <p class="kpi-value" id="mhs-ipk">3.88</p>
+                        </div>
+                        <div class="kpi-card">
+                            <p class="kpi-label">Status</p>
+                            <p class="kpi-value kpi-sm" id="mhs-status">Aktif</p>
+                        </div>
+                        <div class="kpi-card kpi-card--amber">
+                            <p class="kpi-label">Jumlah SKS</p>
+                            <p class="kpi-value" id="mhs-sks">24</p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Access Buttons -->
+                    <p class="dash-menu-title">Akses Cepat Data Mahasiswa</p>
+                    <nav class="mhs-quick-grid">
+                        <button class="mhs-quick-btn" data-navigate="view-absensi">
+                            <div class="mhs-quick-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path
+                                        d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                                    <rect x="8" y="2" width="8" height="4" rx="1" />
+                                    <path d="M9 14l2 2 4-4" />
+                                </svg></div>
+                            <span>Absensi</span>
+                        </button>
+                        <button class="mhs-quick-btn" data-navigate="view-ukt">
+                            <div class="mhs-quick-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="1" y="4" width="22" height="16" rx="2" />
+                                    <line x1="1" y1="10" x2="23" y2="10" />
+                                </svg></div>
+                            <span>UKT</span>
+                        </button>
+                        <button class="mhs-quick-btn" data-navigate="view-khs">
+                            <div class="mhs-quick-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M18 20V10" />
+                                    <path d="M12 20V4" />
+                                    <path d="M6 20v-6" />
+                                </svg></div>
+                            <span>KHS</span>
+                        </button>
+                        <button class="mhs-quick-btn" data-navigate="view-krs">
+                            <div class="mhs-quick-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                    <path d="M14 2v6h6" />
+                                </svg></div>
+                            <span>KRS</span>
+                        </button>
+                        <button class="mhs-quick-btn mhs-quick-btn--chat" data-navigate="view-chat-dpa">
+                            <div class="mhs-quick-icon mhs-quick-icon--amber"><svg width="22" height="22"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                                </svg></div>
+                            <span>Chat Orang Tua</span>
+                        </button>
+                    </nav>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- VIEW 19: CHAT DPA (INTERACTIVE BOT)          -->
+            <!-- ============================================ -->
+            <section id="view-chat-dpa" class="view">
+                <div class="view-card view-card--flush view-card--chat-dpa">
+                    <div class="view-topbar">
+                        <button class="btn-back" id="btn-back-chat-dpa" data-navigate="view-data-mahasiswa"
+                            aria-label="Kembali"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 12H5M12 19l-7-7 7-7" />
+                            </svg></button>
+                        <h2 class="topbar-title">Chat DPA</h2>
+                        <span class="topbar-spacer"></span>
+                    </div>
+
+                    <div class="chatdpa-container">
+                        <!-- Chat Header with Lecturer Info -->
+                        <div class="chatdpa-header">
+                            <div class="chatdpa-avatar"><span class="avatar-initials">AH</span></div>
+                            <div class="chatdpa-info">
+                                <p class="chatdpa-name">Andy paul Harianja</p>
+                                <p class="chatdpa-status-text">Dosen Pembimbing Akademik</p>
+                            </div>
+                        </div>
+
+                        <!-- Chat Messages Area -->
+                        <div class="chatdpa-messages" id="chatdpa-messages">
+                            <div class="chatdpa-date-divider"><span>Hari ini</span></div>
+                            <div class="chatdpa-bubble chatdpa-bubble--bot">
+                                <p>Selamat datang! Adakah keluhan atau pertanyaan mengenai akademik anak Anda? Silahkan
+                                    sampaikan disini.</p>
+                                <span class="chatdpa-time">09:00</span>
+                            </div>
+                            <div class="chatdpa-bubble chatdpa-bubble--bot chatdpa-bubble--system">
+                                <p>Mohon menunggu! DPA Mahasiswa belum online. Pesan Anda akan diteruskan saat DPA
+                                    aktif.</p>
+                                <span class="chatdpa-time">09:01</span>
+                            </div>
+                        </div>
+
+                        <!-- Constraint Banner -->
+                        <div class="chatdpa-constraint-banner" id="chatdpa-constraint-banner">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="12" y1="8" x2="12" y2="12" />
+                                <line x1="12" y1="16" x2="12.01" y2="16" />
+                            </svg>
+                            <span>Pengguna hanya dapat mengirim pesan teks saja dan dibatasi 5 bubble chat
+                                perhari.</span>
+                        </div>
+
+                        <!-- Input Bar -->
+                        <div class="chatdpa-input-bar">
+                            <input type="text" class="chatdpa-input" id="chatdpa-input" placeholder="Ketik pesan"
+                                maxlength="500">
+                            <button class="chatdpa-send-btn" id="chatdpa-send-btn" aria-label="Kirim Pesan">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <line x1="22" y1="2" x2="11" y2="13" />
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- ADMIN VIEW 1: DASHBOARD                      -->
+            <!-- ============================================ -->
+            <section id="view-dashboard-admin" class="view">
+                <div class="view-card view-card--flush">
+                    <div class="admin-profile-header">
+                        <div class="admin-header-info">
+                            <h3 class="admin-name">Administrator</h3>
+                            <p class="admin-role-text">System Administrator</p>
+                        </div>
+                        <button class="icon-btn" data-navigate="view-menu" aria-label="Keluar">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                <polyline points="16 17 21 12 16 7" />
+                                <line x1="21" y1="12" x2="9" y2="12" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="dash-kpi-grid admin-stat-grid">
+                        <div class="kpi-card">
+                            <p class="kpi-label">Total Mahasiswa</p>
+                            <p class="kpi-value" id="admin-stat-mhs">0</p>
+                        </div>
+                        <div class="kpi-card kpi-card--amber">
+                            <p class="kpi-label">Total Orang Tua</p>
+                            <p class="kpi-value" id="admin-stat-ortu">0</p>
+                        </div>
+                        <div class="kpi-card">
+                            <p class="kpi-label">Total Dosen</p>
+                            <p class="kpi-value" id="admin-stat-dosen">0</p>
+                        </div>
+                    </div>
+
+                    <div class="admin-section-header">
+                        <h4 class="admin-section-title">Data Pengguna Orang Tua</h4>
+                        <button class="link-accent" data-navigate="view-data-orangtua">Lihat Semua</button>
+                    </div>
+                    <div class="admin-mini-roster" id="admin-preview-ortu">
+                        <!-- Preview rows injected via JS -->
+                    </div>
+
+                    <div class="admin-section-header">
+                        <h4 class="admin-section-title">Daftar Dosen</h4>
+                        <button class="link-accent" data-navigate="view-data-dosen">Lihat Semua</button>
+                    </div>
+                    <div class="admin-mini-roster" id="admin-preview-dosen">
+                        <!-- Preview rows injected via JS -->
+                    </div>
+
+                    <div class="dash-menu-section" style="margin-top: 20px;">
+                        <p class="dash-menu-title">Aksi Cepat Admin</p>
+                        <nav class="dash-menu-list">
+                            <button class="dash-menu-item" data-navigate="view-tambah-mahasiswa">
+                                <span>➕</span><span>Tambah Mahasiswa</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+                            </button>
+                            <button class="dash-menu-item" data-navigate="view-admin-mahasiswa-list">
+                                <span>🔄</span><span>Update Data Akademik</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+                            </button>
+                        </nav>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- ADMIN VIEW 2: TAMBAH MAHASISWA               -->
+            <!-- ============================================ -->
+            <section id="view-tambah-mahasiswa" class="view">
+                <div class="view-card">
+                    <div class="view-topbar">
+                        <button class="back-btn-container">←</button>
+                        <h2 class="topbar-title">Tambah Mahasiswa</h2>
+                        <span class="topbar-spacer"></span>
+                    </div>
+
+                    <form id="form-tambah-mhs" class="form-body admin-form-card" autocomplete="off">
+                        <div class="admin-photo-upload">
+                            <div class="admin-photo-circle">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                                    <circle cx="12" cy="13" r="4"/>
+                                </svg>
+                            </div>
+                            <p>Unggah Foto</p>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="tm-npm" class="input-label">NPM</label>
+                            <input type="text" class="input-field" id="tm-npm" placeholder="Masukkan NPM" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="tm-nama" class="input-label">Nama Lengkap</label>
+                            <input type="text" class="input-field" id="tm-nama" placeholder="Masukkan Nama Lengkap" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="tm-tgl-lahir" class="input-label">Tanggal Lahir</label>
+                            <input type="date" class="input-field" id="tm-tgl-lahir" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="tm-jk" class="input-label">Jenis Kelamin</label>
+                            <select class="input-field input-select" id="tm-jk" required>
+                                <option value="" disabled selected>Pilih Jenis Kelamin</option>
+                                <option value="Laki-laki">Laki-laki</option>
+                                <option value="Perempuan">Perempuan</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="tm-agama" class="input-label">Agama</label>
+                            <select class="input-field input-select" id="tm-agama" required>
+                                <option value="" disabled selected>Pilih Agama</option>
+                                <option value="Islam">Islam</option>
+                                <option value="Kristen">Kristen</option>
+                                <option value="Katolik">Katolik</option>
+                                <option value="Hindu">Hindu</option>
+                                <option value="Buddha">Buddha</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="tm-slta" class="input-label">Asal SLTA</label>
+                            <input type="text" class="input-field" id="tm-slta" placeholder="Masukkan Asal Sekolah" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="tm-tgl-terdaftar" class="input-label">Tanggal Terdaftar</label>
+                            <input type="date" class="input-field" id="tm-tgl-terdaftar" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="tm-dpa" class="input-label">Dosen Pembimbing Akademik</label>
+                            <select class="input-field input-select" id="tm-dpa" required>
+                                <option value="" disabled selected>Pilih DPA</option>
+                                <!-- Injected via JS -->
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="tm-prodi" class="input-label">Program Studi</label>
+                            <select class="input-field input-select" id="tm-prodi" required>
+                                <option value="" disabled selected>Pilih Prodi</option>
+                                <option value="Sistem Informasi">Sistem Informasi</option>
+                                <option value="Teknik Informatika">Teknik Informatika</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="tm-fakultas" class="input-label">Fakultas</label>
+                            <select class="input-field input-select" id="tm-fakultas" required>
+                                <option value="" disabled selected>Pilih Fakultas</option>
+                                <option value="Teknik & Ilmu Komputer">Teknik & Ilmu Komputer</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn-primary btn-block" style="margin-top: 16px;">Simpan Data</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- ADMIN VIEW 3: DATA ORANG TUA                 -->
+            <!-- ============================================ -->
+            <section id="view-data-orangtua" class="view">
+                <div class="view-card view-card--flush">
+                    <div class="view-topbar" style="padding: 0 16px;">
+                        <button class="back-btn-container">←</button>
+                        <h2 class="topbar-title">Data Orang Tua</h2>
+                        <span class="topbar-spacer"></span>
+                    </div>
+
+                    <div class="admin-search-wrap">
+                        <svg class="admin-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                        <input type="text" class="admin-search-input" id="search-ortu" placeholder="Cari data orang tua...">
+                    </div>
+
+                    <div class="admin-directory-list" id="list-data-ortu">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- ADMIN VIEW 4: DATA DOSEN                     -->
+            <!-- ============================================ -->
+            <section id="view-data-dosen" class="view">
+                <div class="view-card view-card--flush">
+                    <div class="view-topbar" style="padding: 0 16px;">
+                        <button class="back-btn-container">←</button>
+                        <h2 class="topbar-title">Data Dosen</h2>
+                        <span class="topbar-spacer"></span>
+                    </div>
+
+                    <div class="admin-search-wrap">
+                        <svg class="admin-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                        <input type="text" class="admin-search-input" id="search-dosen" placeholder="Cari data dosen...">
+                    </div>
+
+                    <div class="admin-directory-list" id="list-data-dosen">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- ADMIN VIEW 5: STUDENT GRID                   -->
+            <!-- ============================================ -->
+            <section id="view-admin-mahasiswa-list" class="view">
+                <div class="view-card view-card--flush">
+                    <div class="view-topbar" style="padding: 0 16px;">
+                        <button class="back-btn-container">←</button>
+                        <h2 class="topbar-title">Pilih Mahasiswa</h2>
+                        <span class="topbar-spacer"></span>
+                    </div>
+
+                    <div class="admin-search-wrap">
+                        <svg class="admin-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                        <input type="text" class="admin-search-input" id="search-admin-mhs" placeholder="Cari data mahasiswa...">
+                    </div>
+
+                    <div class="admin-directory-list" id="list-admin-mhs">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- ADMIN VIEW 6: STUDENT ACADEMIC HUB           -->
+            <!-- ============================================ -->
+            <section id="view-admin-student-hub" class="view">
+                <div class="view-card view-card--flush">
+                    <div class="view-topbar" style="padding: 0 16px;">
+                        <button class="back-btn-container">←</button>
+                        <h2 class="topbar-title">Update Data</h2>
+                        <span class="topbar-spacer"></span>
+                    </div>
+
+                    <!-- Selected Student Profile -->
+                    <div class="mhs-profile-card" style="margin: 0 16px 20px;">
+                        <div class="mhs-profile-avatar"><span class="avatar-initials avatar-lg" id="hub-mhs-init">--</span></div>
+                        <h3 class="mhs-profile-name" id="hub-mhs-name">Nama Mahasiswa</h3>
+                        <p class="mhs-profile-sub" id="hub-mhs-npm">NPM: ---</p>
+                    </div>
+
+                    <!-- Hub Action Grid -->
+                    <div class="admin-hub-action-grid" style="padding: 0 16px; margin-bottom: 24px;">
+                        <button class="hub-action-btn" data-panel="panel-absensi">
+                            <div class="hub-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg></div>
+                            <span>Input Absensi</span>
+                        </button>
+                        <button class="hub-action-btn" data-panel="panel-ukt">
+                            <div class="hub-icon hub-icon--amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+                            <span>Input Data UKT</span>
+                        </button>
+                        <button class="hub-action-btn" data-panel="panel-krs">
+                            <div class="hub-icon hub-icon--amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div>
+                            <span>Input Data KRS</span>
+                        </button>
+                        <button class="hub-action-btn" data-panel="panel-khs">
+                            <div class="hub-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg></div>
+                            <span>Input Data KHS</span>
+                        </button>
+                    </div>
+
+                    <!-- PANELS CONTAINER -->
+                    <div class="admin-hub-panels" style="padding: 0 16px;">
+                        
+                        <!-- Panel: Absensi -->
+                        <div class="admin-hub-panel" id="panel-absensi">
+                            <h3 class="panel-title">Input Absensi Mahasiswa</h3>
+                            <div class="input-group">
+                                <label class="input-label">Mata Kuliah</label>
+                                <select class="input-field input-select" id="hub-absensi-mk">
+                                    <!-- Injected via JS -->
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label class="input-label">Pertemuan Ke-</label>
+                                <select class="input-field input-select" id="hub-absensi-sesi">
+                                    <option value="" disabled selected>Pilih Pertemuan (1-16)</option>
+                                    <option value="1">Pertemuan 1</option><option value="2">Pertemuan 2</option>
+                                    <option value="3">Pertemuan 3</option><option value="4">Pertemuan 4</option>
+                                    <option value="5">Pertemuan 5</option><option value="6">Pertemuan 6</option>
+                                    <option value="7">Pertemuan 7</option><option value="8">Pertemuan 8</option>
+                                    <option value="9">Pertemuan 9</option><option value="10">Pertemuan 10</option>
+                                    <option value="11">Pertemuan 11</option><option value="12">Pertemuan 12</option>
+                                    <option value="13">Pertemuan 13</option><option value="14">Pertemuan 14</option>
+                                    <option value="15">Pertemuan 15</option><option value="16">Pertemuan 16</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label class="input-label">Status Kehadiran</label>
+                                <div class="admin-status-chips">
+                                    <button class="status-chip" data-status="H">Hadir</button>
+                                    <button class="status-chip" data-status="S">Sakit</button>
+                                    <button class="status-chip" data-status="I">Izin</button>
+                                    <button class="status-chip" data-status="A">Alpa</button>
+                                </div>
+                            </div>
+                            <button class="btn-primary btn-block" id="btn-save-absensi">Simpan Absensi</button>
+                        </div>
+
+                        <!-- Panel: UKT -->
+                        <div class="admin-hub-panel" id="panel-ukt">
+                            <h3 class="panel-title">Update Data UKT</h3>
+                            <p class="panel-desc">Ubah status pembayaran cicilan mahasiswa. Centang untuk menandai sebagai Lunas.</p>
+                            <div class="ukt-ledger-list" id="hub-ukt-list">
+                                <!-- Injected via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Panel: KRS -->
+                        <div class="admin-hub-panel" id="panel-krs">
+                            <h3 class="panel-title">Input Data KRS</h3>
+                            <div class="input-group">
+                                <label class="input-label">Pilih Semester</label>
+                                <select class="input-field input-select" id="hub-krs-semester">
+                                    <option value="1">Semester 1</option>
+                                    <option value="2">Semester 2</option>
+                                    <option value="3">Semester 3</option>
+                                    <option value="4">Semester 4</option>
+                                    <option value="5">Semester 5</option>
+                                </select>
+                            </div>
+                            <div class="krs-course-list" id="hub-krs-list">
+                                <!-- Injected via JS checkboxes -->
+                            </div>
+                            <button class="btn-primary btn-block" id="btn-save-krs" style="margin-top: 16px;">Simpan KRS</button>
+                        </div>
+
+                        <!-- Panel: KHS -->
+                        <div class="admin-hub-panel" id="panel-khs">
+                            <h3 class="panel-title">Input Data KHS</h3>
+                            <div class="input-group">
+                                <label class="input-label">Pilih Semester</label>
+                                <select class="input-field input-select" id="hub-khs-semester">
+                                    <!-- Options injected -->
+                                </select>
+                            </div>
+                            <div class="khs-grade-sheet">
+                                <div class="data-table-wrap">
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Mata Kuliah</th>
+                                                <th>SKS</th>
+                                                <th>Nilai Huruf</th>
+                                                <th>Bobot</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="hub-khs-tbody">
+                                            <!-- Injected via JS -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <button class="btn-primary btn-block" id="btn-save-khs">Simpan KHS & Hitung IP</button>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- ADMIN VIEW 7: NOTIFIKASI ADMIN               -->
+            <!-- ============================================ -->
+            <section id="view-notifikasi-admin" class="view">
+                <div class="view-card">
+                    <div class="view-topbar">
+                        <button class="back-btn-container">←</button>
+                        <h2 class="topbar-title">Notifikasi Admin</h2>
+                        <span class="topbar-spacer"></span>
+                    </div>
+
+                    <div class="notif-list" id="admin-notif-list">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+            </section>
+
+        </div><!-- /.main-content -->
+
+        <!-- ============================================ -->
+        <!-- MOBILE BOTTOM NAV (shown <768px in dashboard)-->
+        <!-- ============================================ -->
+        <nav class="bottom-nav" id="bottom-nav">
+            <button class="bnav-item bnav-item--active" data-bnav="view-dashboard">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7" />
+                    <rect x="14" y="3" width="7" height="7" />
+                    <rect x="3" y="14" width="7" height="7" />
+                    <rect x="14" y="14" width="7" height="7" />
+                </svg>
+                <span>Home</span>
+            </button>
+            <button class="bnav-item" data-bnav="view-notifikasi">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+                <span>Notif</span>
+            </button>
+            <button class="bnav-item" data-bnav="view-khs">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 20V10" />
+                    <path d="M12 20V4" />
+                    <path d="M6 20v-6" />
+                </svg>
+                <span>Akademik</span>
+            </button>
+            <button class="bnav-item" data-bnav="view-profil">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                </svg>
+                <span>Profil</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusLens UNIKA - Registrasi Orang Tua</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background-color: #faf8f5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        .auth-card {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            padding: 40px;
+            width: 100%;
+        }
+        .brand-title {
+            color: #5c1a1a;
+            font-weight: 800;
+        }
+        .btn-primary-custom {
+            background-color: #5c1a1a;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+        .btn-primary-custom:hover {
+            background-color: #4a1414;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+        .form-step {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+        .form-step-active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Progress Bar */
+        .progressbar {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            counter-reset: step;
+            margin: 30px 0 40px;
+        }
+        .progressbar::before, .progress {
+            content: "";
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 4px;
+            width: 100%;
+            background-color: #e0e0e0;
+            z-index: -1;
+            border-radius: 4px;
+        }
+        .progress {
+            background-color: #5c1a1a;
+            width: 0%;
+            transition: 0.3s;
+        }
+        .progress-step {
+            width: 36px;
+            height: 36px;
+            background-color: #fff;
+            border: 3px solid #e0e0e0;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            color: #999;
+            z-index: 1;
+            transition: 0.3s;
+            position: relative;
+        }
+        .progress-step::before {
+            counter-increment: step;
+            content: counter(step);
+        }
+        .progress-step::after {
+            content: attr(data-title);
+            position: absolute;
+            top: 42px;
+            font-size: 0.75rem;
+            color: #777;
+            white-space: nowrap;
+        }
+        .progress-step-active {
+            border-color: #5c1a1a;
+            background-color: #5c1a1a;
+            color: #fff;
+        }
+        .progress-step-active::after {
+            color: #5c1a1a;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="auth-card" style="max-width: 500px;">
+        <h3 class="brand-title text-center mb-2">Registrasi Orang Tua</h3>
+        <p class="text-center text-muted small mb-4">Lengkapi formulir pendaftaran akun pemantauan anak.</p>
+
+        <div class="progressbar">
+            <div class="progress" id="progress"></div>
+            <div class="progress-step progress-step-active" data-title="Diri"></div>
+            <div class="progress-step" data-title="Anak"></div>
+            <div class="progress-step" data-title="Akun"></div>
+        </div>
+
+        <form id="regForm">
+
+            <div class="form-step form-step-active">
+                <h5 class="fw-bold mb-3 text-secondary">Langkah 1: Data Diri Orang Tua</h5>
+                <div class="mb-3">
+                    <label class="form-label">NIK Orang Tua</label>
+                    <input type="text" class="form-control p-2" id="nik_ot" placeholder="16 Digit NIK" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Nama Lengkap</label>
+                    <input type="text" class="form-control p-2" id="nama_ot" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Nomor HP / WhatsApp</label>
+                    <input type="tel" class="form-control p-2" id="hp_ot" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Alamat Tinggal</label>
+                    <textarea class="form-control p-2" id="alamat_ot" rows="2" required></textarea>
+                </div>
+                <div class="d-flex justify-content-end mt-4">
+                    <button type="button" class="btn btn-primary-custom px-4 btn-next">Selanjutnya</button>
+                </div>
+            </div>
+
+            <div class="form-step">
+                <h5 class="fw-bold mb-3 text-secondary">Langkah 2: Hubungkan Data Anak</h5>
+                <div class="mb-3">
+                    <label class="form-label">Nama Lengkap Mahasiswa</label>
+                    <input type="text" class="form-control p-2" id="nama_mhs" placeholder="Sesuai KTP/KTM" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">NPM (Nomor Pokok Mahasiswa)</label>
+                    <input type="text" class="form-control p-2" id="npm_mhs" placeholder="Contoh: 2215100xx" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">NIK Mahasiswa (Anak)</label>
+                    <input type="text" class="form-control p-2" id="nik_mhs" required>
+                </div>
+                <div class="d-flex justify-content-between mt-4">
+                    <button type="button" class="btn btn-secondary px-4 rounded-3 btn-prev">Kembali</button>
+                    <button type="button" class="btn btn-primary-custom px-4 btn-next">Selanjutnya</button>
+                </div>
+            </div>
+
+            <div class="form-step">
+                <h5 class="fw-bold mb-3 text-secondary">Langkah 3: Pembuatan Akun</h5>
+                <div class="mb-3">
+                    <label class="form-label">Alamat Email Aktif</label>
+                    <input type="email" class="form-control p-2" id="email_ot" placeholder="nama@email.com" required>
+                    <div class="form-text text-muted">Email digunakan untuk menerima kode OTP verifikasi.</div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Username Baru</label>
+                    <input type="text" class="form-control p-2" id="username_ot" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control p-2" id="password_ot" required>
+                </div>
+                <div class="d-flex justify-content-between mt-4">
+                    <button type="button" class="btn btn-secondary px-4 rounded-3 btn-prev">Kembali</button>
+                    <button type="submit" class="btn btn-success px-4 rounded-3">Selesai & Daftar</button>
+                </div>
+            </div>
+
+        </form>
+    </div>
+
+    <script>
+        const prevBtns = document.querySelectorAll(".btn-prev");
+        const nextBtns = document.querySelectorAll(".btn-next");
+        const formSteps = document.querySelectorAll(".form-step");
+        const progressSteps = document.querySelectorAll(".progress-step");
+
+        let formStepNum = 0;
+
+        // Event Tombol Selanjutnya
+        nextBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                // Sederhana: lakukan pengecekan apakah form input di step saat ini valid sebelum lanjut
+                const currentInputs = formSteps[formStepNum].querySelectorAll("input, textarea");
+                let allValid = true;
+                currentInputs.forEach(input => {
+                    if (!input.checkValidity()) {
+                        input.reportValidity();
+                        allValid = false;
+                    }
+                });
+
+                if (allValid) {
+                    formStepNum++;
+                    updateFormSteps();
+                    updateProgressbar();
+                }
+            });
+        });
+
+        // Event Tombol Kembali
+        prevBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                formStepNum--;
+                updateFormSteps();
+                updateProgressbar();
+            });
+        });
+
+        function updateFormSteps() {
+            formSteps.forEach((formStep) => {
+                formStep.classList.remove("form-step-active");
+            });
+            formSteps[formStepNum].classList.add("form-step-active");
+        }
+
+        function updateProgressbar() {
+            progressSteps.forEach((progressStep, idx) => {
+                if (idx <= formStepNum) {
+                    progressStep.classList.add("progress-step-active");
+                } else {
+                    progressStep.classList.remove("progress-step-active");
+                }
+            });
+
+            const progressActive = document.querySelectorAll(".progress-step-active");
+            document.getElementById("progress").style.width = 
+                ((progressActive.length - 1) / (progressSteps.length - 1)) * 100 + "%";
+        }
+
+        // Tangani Submit Akhir — kirim ke backend PHP (FR-01)
+        const API_BASE = 'http://localhost/backend/api';
+
+        document.getElementById("regForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Memproses...';
+
+            const regData = {
+                nik:            document.getElementById('nik_ot').value.trim(),
+                nama_orang_tua: document.getElementById('nama_ot').value.trim(),
+                alamat:         document.getElementById('alamat_ot').value.trim(),
+                no_telp:        document.getElementById('hp_ot').value.trim(),
+                nama_anak:      document.getElementById('nama_mhs').value.trim(),
+                npm_mahasiswa:  document.getElementById('npm_mhs').value.trim(),
+                email:          document.getElementById('email_ot').value.trim(),
+                username:       document.getElementById('username_ot').value.trim(),
+                password:       document.getElementById('password_ot').value.trim(),
+                pekerjaan:      '-', // not in form, setting default
+                status_hubungan:'Orang Tua' // default
+            };
+
+            try {
+                const res = await fetch(`${API_BASE}/register.php`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify(regData)
+                });
+                const data = await res.json();
+
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Selesai & Daftar';
+
+                if (!data.success) {
+                    alert(data.message);
+                    return;
+                }
+
+                alert(data.message || 'Pendaftaran Berhasil!');
+                window.location.href = "login.html";
+            } catch (err) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Selesai & Daftar';
+                alert('Backend tidak tersedia. Pastikan Laragon sudah berjalan.');
+            }
+        });
+    </script>
+</body>
+
+</html>
